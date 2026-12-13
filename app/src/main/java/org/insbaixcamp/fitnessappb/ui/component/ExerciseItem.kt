@@ -16,10 +16,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import org.insbaixcamp.fitnessappb.data.Exercise
+import org.insbaixcamp.fitnessappb.R
 
 @Composable
 fun ExerciseItem(exercise: Exercise) {
@@ -35,10 +37,12 @@ fun ExerciseItem(exercise: Exercise) {
         ) {
 
             AsyncImage(
-                model = exercise.gifUrl,
+                model = exercise.gifUrl.takeIf(String::isNotBlank),
                 contentDescription = exercise.name,
                 modifier = Modifier.size(96.dp),
-                contentScale = ContentScale.Fit
+                contentScale = ContentScale.Fit,
+                placeholder = painterResource(R.drawable.exercise_placeholder),
+                error = painterResource(R.drawable.exercise_placeholder)
             )
 
             Spacer(Modifier.width(12.dp))
